@@ -15,7 +15,6 @@ assets/fonts/                  Montserrat 400 / 600 / 700 + licenza OFL
 assets/img/                    immagini WebP ottimizzate
 assets/video/                  film della hero (Claude Motion, 15 s, audio italiano)
 .nojekyll                      dice a GitHub Pages di servire i file così come sono
-.github/workflows/deploy-pages.yml   pubblicazione automatica con GitHub Actions
 ```
 
 ## Pubblicare su GitHub Pages
@@ -34,10 +33,10 @@ Questa cartella è pensata per essere la **radice del repository**.
    git push -u origin main
    ```
 
-3. Su GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-4. Il workflow `Deploy to GitHub Pages` parte da solo a ogni push su `main`; lo stato è nella scheda **Actions**. A fine esecuzione il sito è su `https://<utente>.github.io/pulse-landing/`.
+3. Su GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch `main`, cartella `/ (root)`, poi **Save**.
+4. GitHub pubblica il sito da solo a ogni push su `main` (workflow automatico *pages build and deployment*, visibile nella scheda **Actions**). Dopo circa un minuto il sito è su `https://<utente>.github.io/pulse-landing/`.
 
-**Alternativa senza Actions:** in **Settings → Pages** scegli *Deploy from a branch*, branch `main`, cartella `/ (root)`. In quel caso il file del workflow si può cancellare.
+Sito pubblicato: https://matteocalderaro.github.io/pulse-landing/
 
 ## Provare in locale
 
