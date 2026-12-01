@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pulse Launch</title>
+<meta name="description" content="Concept della pagina di lancio di Pulse, un bracciale per il recupero senza schermo e la sua app. Prodotto e dati sono inventati.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Montserrat-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/img/film-first-frame-it.webp" as="image">
+<link rel="stylesheet" href="styles.css?v=19">
+<script>
+  // Follow the system's reduced-motion setting from the first paint.
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wordmark" viewBox="0 -6 300 112">
+    <path d="M8 100 V4 H38 A26 26 0 0 1 38 56 H8 M78 44 V78 A22 22 0 0 0 122 78 M122 44 V100 M150 0 V100 M208 54 C202 44 174 42 174 58 C174 72 210 68 210 84 C210 102 180 102 170 92 M232 72 H288 A28 28 0 1 0 279 92" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<a class="sr-only" href="#main">Vai al contenuto</a>
+
+<header class="site-header" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Pulse, torna all’inizio">
+      <svg viewBox="0 -6 300 112" style="color:var(--navy)" aria-hidden="true"><use href="#wordmark"/></svg>
+      <span class="tag concept-tag">Concept</span>
+    </a>
+    <nav class="nav" aria-label="Sezioni della pagina">
+      <a href="#band">Bracciale</a>
+      <a href="#app">App</a>
+      <a href="#specs">Specifiche</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn--primary btn--small" href="#demo">Prenota una demo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. Pinned hero: static at rest, the Claude Motion film grows to full screen on scroll -->
+  <section class="hero" data-scene aria-labelledby="hero-title">
+    <div class="hero__stage">
+      <div class="hero__film" data-var="t-shrink" data-range=".22,.62" data-invert>
+        <video id="film-video" loop playsinline preload="metadata" poster="assets/img/film-first-frame-it.webp" aria-label="Film di Pulse con audio in italiano: il bracciale Harbour che ruota lentamente su una pietra scura.">
+          <source src="assets/video/pulse-hero-film-it.mp4" type="video/mp4">
+        </video>
+        <span class="hero__film-label motion-label"><span class="dot dot--cyan"></span>Film realizzato con Claude Motion · concept</span>
+        <div class="hero__film-controls">
+          <button class="btn btn--light btn--small" id="film-play" type="button">Guarda il film</button>
+        </div>
+      </div>
+
+      <div class="hero__intro" data-var="t-intro" data-range="0,.08">
+        <div class="wrap">
+          <span class="scroll-cue"><i></i>Scorri</span>
+        </div>
+      </div>
+
+      <div class="wrap hero__layout">
+        <div class="hero__copy" data-var="t-copy" data-range=".04,.3" data-invert>
+          <div class="hero__eyebrow">
+            <span class="t-label">Bracciale e app Pulse</span>
+            <span class="tag">Design concept</span>
+          </div>
+          <h1 class="t-hero" id="hero-title">
+            <span class="mask"><span>Dormi.</span></span>
+            <span class="mask"><span>Al resto</span></span>
+            <span class="mask"><span>pensa Pulse.</span></span>
+          </h1>
+          <p class="t-lead hero__lead">Un bracciale senza schermo che legge la tua notte, e un’app che la trasforma in un punteggio e in un allenamento per oggi.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary" href="#demo">Prenota una demo</a>
+            <a class="btn btn--secondary" href="#app">Scopri l’app</a>
+          </div>
+        </div>
+
+        <div class="hero__data num" data-var="t-data" data-range="0,.16" data-invert>
+          <dl>
+            <div><dt>Recupero</dt><dd><span>68</span> <em class="ready">Pronto</em></dd></div>
+            <div><dt>Punteggio sonno</dt><dd><span>81</span></dd></div>
+            <div><dt>Frequenza a riposo</dt><dd><span>52</span> <em>bpm</em></dd></div>
+            <div><dt>Variabilità cardiaca</dt><dd><span>64</span> <em>ms</em></dd></div>
+          </dl>
+          <p class="hero__data-note">Utente di esempio Maya Okoro, stamattina. Dati inventati.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+<!-- 2. Statement -->
+  <section class="section statement" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="grid">
+        <div class="label-col"><h2 class="t-label" id="why-title">Perché Pulse</h2></div>
+        <div class="text-col">
+          <p class="statement__text" data-words>Nessuno schermo al polso. Un solo numero sul telefono. Pulse legge <span class="cy">frequenza cardiaca, variabilità cardiaca e temperatura cutanea</span> mentre dormi, aggiunge <span class="co">movimento e sforzo</span> della giornata, e ti dice quanto spingere oggi.</p>
+          <div class="facts">
+            <div class="fact rv"><div class="t-metric num">0</div><p class="t-small">Schermi sul bracciale. Tutto vive nell’app.</p></div>
+            <div class="fact rv"><div class="t-metric num">4</div><p class="t-small">Misure dei sensori: cuore, variabilità cardiaca, temperatura cutanea, movimento.</p></div>
+            <div class="fact rv"><div class="t-metric num">~7<span class="t-title"> giorni</span></div><p class="t-small">Di batteria per ricarica. Obiettivo di progetto, non hardware testato.</p></div>
+            <div class="fact rv"><div class="t-metric num">20<span class="t-title"> g</span></div><p class="t-small">Pod e cinturino insieme, taglia S/M. Prima stima.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sensors" data-scene aria-labelledby="sensors-title">
+    <div class="wrap">
+      <div class="grid">
+        <div class="sensors__copy">
+          <span class="t-label">Sotto il guscio</span>
+          <h2 class="t-display rv" id="sensors-title" style="margin-top:16px">Tutto ciò che legge il corpo sta sotto.</h2>
+          <p class="t-lead rv">Un unico pod affusolato, il Tidestone, con una sola linea pulse in superficie. Finestra dei sensori, contatti e batteria sono nascosti sotto.</p>
+          <ul class="sensors__list">
+            <li class="rv"><span class="dot dot--cyan"></span><strong class="cy">Cuore</strong><span class="d">LED verdi e infrarossi con 4 fotodiodi. Frequenza cardiaca e variabilità cardiaca.</span></li>
+            <li class="rv"><span class="dot dot--cyan"></span><strong class="cy">Temperatura cutanea</strong><span class="d">Un termistore sul bordo della finestra dei sensori.</span></li>
+            <li class="rv"><span class="dot dot--copper"></span><strong class="co">Movimento</strong><span class="d">Accelerometro e giroscopio a 6 assi per il movimento e il carico di allenamento.</span></li>
+            <li class="rv"><span class="dot dot--copper"></span><strong class="co">Batteria</strong><span class="d">70 mAh, circa 7 giorni per ricarica. Obiettivo di progetto.</span></li>
+          </ul>
+        </div>
+        <div class="sensors__media" data-var="t-zoom" data-range=".05,.5">
+          <img src="assets/img/sensor.webp" width="2000" height="1116" alt="Il lato inferiore del pod Pulse: una finestra ottica rotonda e due contatti di ricarica." loading="lazy">
+          <span class="pin pin--cy" style="left:52%;top:40%"><span>Finestra dei sensori, 12 mm</span></span>
+          <span class="pin pin--co" style="left:61%;top:61%"><span>Contatti di ricarica</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Bento: the band -->
+  <section class="section band-sec" id="band" aria-labelledby="band-title">
+    <div class="wrap">
+      <div class="grid sec-head">
+        <span class="t-label">Il bracciale</span>
+        <h2 class="t-display" id="band-title">Così leggero che te ne dimentichi. Fatto per essere letto ogni mattina.</h2>
+        <p class="t-small">Apri le card qui sotto per i dettagli. I valori sono prime stime della specifica di concept.</p>
+      </div>
+
+      <div class="bento" id="bento">
+        <article class="card c-editions">
+          <div class="card__top">
+            <div>
+              <h3 class="t-title">Tre colori</h3>
+              <p class="t-small">Pod opaco, cinturino in maglia. Finiture di progetto.</p>
+            </div>
+          </div>
+          <div class="card__media editions-group"><img src="assets/img/editions-group.webp" width="1800" height="1005" alt="I tre colori affiancati su una pietra scura: Harbour blu navy, Graphite e Chalk." loading="lazy"></div>
+          <dl class="detail-grid">
+            <div><dt>Harbour</dt><dd>Pod #0C1752, cinturino #1F2A66.</dd></div>
+            <div><dt>Graphite</dt><dd>Pod #2B2D33, cinturino #4A4D55.</dd></div>
+            <div><dt>Chalk</dt><dd>Pod #ECEBE6, cinturino #C9CBD2.</dd></div>
+          </dl>
+        </article>
+
+        <article class="card c-bed" data-card style="view-transition-name: card-bed">
+          <div class="card__top">
+            <div>
+              <h3 class="t-title">Pensato per la notte</h3>
+              <p class="t-small">Il recupero si misura mentre dormi, quindi il bracciale è fatto per restare al polso anche a letto.</p>
+            </div>
+            <button class="card__toggle" type="button" aria-expanded="false" aria-controls="d-bed" aria-label="Mostra i dettagli sull’uso notturno"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          </div>
+          <div class="card__detail" id="d-bed">
+            <dl class="detail-grid">
+              <div><dt>Peso</dt><dd>Pod da 12 g più cinturino da 8 g, taglia S/M.</dd></div>
+              <div><dt>Profilo</dt><dd>11,7 mm complessivi sulla curva del polso. Si assottiglia da 8,6 a 6,8 mm.</dd></div>
+              <div><dt>Chiusura</dt><dd>Chiusura magnetica a scorrimento. Niente fibbia, niente perni.</dd></div>
+            </dl>
+          </div>
+          <div class="card__media"><img src="assets/img/bedside.webp" width="1800" height="1005" alt="Il bracciale Pulse su un comodino alla luce calda di una lampada." loading="lazy"></div>
+        </article>
+
+        <article class="card c-box" data-card style="view-transition-name: card-box">
+          <div class="card__top">
+            <div>
+              <h3 class="t-title">Nella confezione</h3>
+              <p class="t-small">Bracciale, clip di ricarica magnetica e cavo USB-C.</p>
+            </div>
+            <button class="card__toggle" type="button" aria-expanded="false" aria-controls="d-box" aria-label="Mostra i dettagli della confezione"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          </div>
+          <div class="card__detail" id="d-box">
+            <dl class="detail-grid">
+              <div><dt>Abbinamento</dt><dd>Avvicina il bracciale al telefono. Non ha schermo, quindi l’abbinamento avviene nell’app.</dd></div>
+              <div><dt>Primo punteggio</dt><dd>Indossalo stanotte. Il tuo primo punteggio di recupero arriva domattina.</dd></div>
+            </dl>
+          </div>
+          <div class="card__media"><img src="assets/img/box.webp" width="1600" height="893" alt="Scatola blu navy aperta su una pietra scura: il bracciale Pulse su un supporto in feltro accanto a un cavo di ricarica arrotolato." loading="lazy"></div>
+        </article>
+        <article class="card c-pod" data-card style="view-transition-name: card-pod">
+          <div class="card__top">
+            <div>
+              <h3 class="t-title">Un pod, quattro strati</h3>
+              <p class="t-small">Guscio, batteria, scheda dei sensori e base, in 8,6 mm di spessore all’estremità larga.</p>
+            </div>
+            <button class="card__toggle" type="button" aria-expanded="false" aria-controls="d-pod" aria-label="Mostra i dettagli del pod"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          </div>
+          <div class="card__detail" id="d-pod">
+            <dl class="detail-grid">
+              <div><dt>Guscio superiore</dt><dd>Poliammide di origine biologica, opaco, con la linea pulse stampata.</dd></div>
+              <div><dt>Base</dt><dd>Policarbonato caricato vetro con rivestimento adatto alla pelle.</dd></div>
+              <div><dt>Finestra dei sensori</dt><dd>Policarbonato ottico, trasparente all’infrarosso, rialzato di 0,8 mm.</dd></div>
+              <div><dt>Luce di stato</dt><dd>Una luce morbida sotto il guscio, solo per ricarica e abbinamento.</dd></div>
+            </dl>
+          </div>
+          <div class="card__media"><img src="assets/img/pod-exploded.webp" width="1400" height="875" alt="Vista esplosa del pod: guscio superiore, batteria, scheda dei sensori e base." loading="lazy"></div>
+        </article>
+
+        <article class="card c-battery" data-card style="view-transition-name: card-battery">
+          <div class="card__top">
+            <div>
+              <h3 class="t-title">Circa una settimana per ricarica</h3>
+              <p class="t-small">Obiettivo di progetto, non hardware testato.</p>
+            </div>
+            <button class="card__toggle" type="button" aria-expanded="false" aria-controls="d-battery" aria-label="Mostra i dettagli della batteria"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          </div>
+          <div class="big-num num">7<small>giorni</small></div>
+          <div class="battery-meter" aria-hidden="true">
+            <span style="--fill:1"></span><span style="--fill:.86"></span><span style="--fill:.72"></span><span style="--fill:.58"></span><span style="--fill:.43"></span><span style="--fill:.29"></span><span style="--fill:.14"></span>
+          </div>
+          <div class="battery-days num" aria-hidden="true"><span>Giorno 1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+          <dl class="battery-rows num">
+            <div><dt>Da scarica a carica</dt><dd>circa 80 min</dd></div>
+            <div><dt>Batteria</dt><dd>70 mAh</dd></div>
+          </dl>
+          <div class="card__detail" id="d-battery">
+            <dl class="detail-grid">
+              <div><dt>Ricarica</dt><dd>Clip magnetica sull’estremità stretta, cavo USB-C. Si può ricaricare anche al polso.</dd></div>
+              <div><dt>Stato</dt><dd>L’app mostra la carica accanto allo stato dei sensori, per esempio 92%.</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. App previews: Recovery, Load, Sleep -->
+  <section class="section app-sec" id="app" aria-labelledby="app-title">
+    <div class="wrap">
+      <div class="grid sec-head">
+        <span class="t-label">L’app</span>
+        <h2 class="t-display" id="app-title">Tre numeri. Un consiglio accanto.</h2>
+        <p class="t-small">Utente di esempio Maya Okoro, 34 anni, si prepara per una mezza maratona. Tutti i dati sono inventati.</p>
+      </div>
+
+      <div class="app-layout">
+        <div class="app-phone-col">
+          <div class="app-sticky">
+            <div class="segmented" role="tablist" aria-label="Schermata dell’app">
+              <button role="tab" type="button" id="tab-recovery" aria-selected="true" aria-controls="screen-recovery" data-go="recovery">Recupero</button>
+              <button role="tab" type="button" id="tab-load" aria-selected="false" aria-controls="screen-load" data-go="load" tabindex="-1">Carico</button>
+              <button role="tab" type="button" id="tab-sleep" aria-selected="false" aria-controls="screen-sleep" data-go="sleep" tabindex="-1">Sonno</button>
+            </div>
+            <div class="device" aria-label="Anteprima dell’app Pulse">
+              <div class="device__notch"></div>
+
+              <!-- Recovery -->
+              <div class="screen is-active" id="screen-recovery" role="tabpanel" aria-labelledby="tab-recovery">
+                <div class="app-bar"><svg viewBox="0 -6 300 112" aria-label="Pulse"><use href="#wordmark"/></svg><span>Maya Okoro</span></div>
+                <div class="scr-title">Recupero</div>
+                <div class="scr-sub">Misurato nella notte · mar 1 dic</div>
+                <div class="scr-card">
+                  <span class="lbl">Recupero</span>
+                  <span class="scr-score num">68</span>
+                  <span class="scr-word">Pronto</span>
+                  <div class="scr-scale"><i></i><b></b></div>
+                  <div class="scr-ticks num"><span>0 Leggero</span><span>34</span><span>67</span><span>Pronto 100</span></div>
+                  <div class="scr-rows num">
+                    <div><span class="dot dot--cyan"></span>Punteggio sonno<b>81</b></div>
+                    <div><span class="dot dot--navy"></span>Frequenza a riposo<b>52 bpm</b></div>
+                    <div><span class="dot dot--navy"></span>Variabilità cardiaca<b>64 ms</b></div>
+                  </div>
+                </div>
+                <div class="scr-card">
+                  <span class="lbl">Ultimi 7 giorni</span>
+                  <div class="bars num">
+                    <div style="--h:64%">64<i></i></div><div style="--h:61%">61<i></i></div><div style="--h:69%">69<i></i></div><div style="--h:72%">72<i></i></div><div style="--h:66%">66<i></i></div><div style="--h:57%">57<i></i></div><div class="today" style="--h:68%">68<i class="cy"></i></div>
+                  </div>
+                  <div class="bars-days"><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span><span>Lun</span><span>Oggi</span></div>
+                </div>
+              </div>
+
+              <!-- Load -->
+              <div class="screen" id="screen-load" role="tabpanel" aria-labelledby="tab-load">
+                <div class="app-bar"><svg viewBox="0 -6 300 112" aria-label="Pulse"><use href="#wordmark"/></svg><span>Maya Okoro</span></div>
+                <div class="scr-title">Carico</div>
+                <div class="scr-sub">Martedì 1 dicembre</div>
+                <div class="scr-card">
+                  <span class="lbl">Questa settimana</span>
+                  <span class="scr-metric num">54 <small>su 100</small></span>
+                  <div class="scr-bar"><i style="--w:54%;background:var(--copper)"></i></div>
+                  <span class="scr-note">Settimana scorsa 56. Il lungo di domenica è stato il giorno più impegnativo.</span>
+                </div>
+                <div class="scr-card">
+                  <span class="lbl">Carico giornaliero, ultimi 7 giorni</span>
+                  <div class="bars num">
+                    <div style="--h:64%">64<i></i></div><div style="--h:30%">30<i></i></div><div style="--h:5%">5<i></i></div><div style="--h:34%">34<i></i></div><div style="--h:71%">71<i></i></div><div style="--h:26%">26<i></i></div><div class="today" style="--h:12%">12<i class="co"></i></div>
+                  </div>
+                  <div class="bars-days"><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span><span>Lun</span><span>Oggi</span></div>
+                </div>
+                <div class="scr-card">
+                  <span class="lbl">Allenamenti</span>
+                  <div class="scr-rows num">
+                    <div><span class="dot dot--copper"></span>Corsa facile · 0h 35m<b>26</b></div>
+                    <div><span class="dot dot--copper"></span>Lungo, 16 km · 1h 32m<b>71</b></div>
+                    <div><span class="dot dot--copper"></span>Corsa facile · 0h 45m<b>34</b></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sleep -->
+              <div class="screen" id="screen-sleep" role="tabpanel" aria-labelledby="tab-sleep">
+                <div class="app-bar"><svg viewBox="0 -6 300 112" aria-label="Pulse"><use href="#wordmark"/></svg><span>Maya Okoro</span></div>
+                <div class="scr-title">Sonno</div>
+                <div class="scr-sub">Notte di lun 30 nov</div>
+                <div class="scr-card">
+                  <span class="lbl">Stanotte</span>
+                  <span class="scr-metric num">7h 12m</span>
+                  <div class="scr-bar"><i style="--w:81%;background:var(--cyan)"></i></div>
+                  <span class="scr-note">Punteggio sonno 81 su 100. Vicino alla tua media di 14 notti, 7h 14m.</span>
+                  <div class="scr-rows num">
+                    <div><span class="dot dot--gray"></span>A letto<b>23:08</b></div>
+                    <div><span class="dot dot--gray"></span>Sveglia<b>06:44</b></div>
+                    <div><span class="dot dot--gray"></span>Tempo a letto<b>7h 36m</b></div>
+                    <div><span class="dot dot--gray"></span>Tempo da sveglio<b>0h 24m</b></div>
+                  </div>
+                </div>
+                <div class="scr-card">
+                  <span class="lbl">Ultime 7 notti</span>
+                  <div class="bars num">
+                    <div style="--h:80%">7:13<i></i></div><div style="--h:76%">6:50<i></i></div><div style="--h:83%">7:30<i></i></div><div style="--h:83%">7:30<i></i></div><div style="--h:87%">7:50<i></i></div><div style="--h:72%">6:30<i></i></div><div class="today" style="--h:80%">7:12<i class="cy"></i></div>
+                  </div>
+                  <div class="bars-days"><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span><span>Lun</span><span>Oggi</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-steps" id="app-steps">
+          <article class="step is-active" data-step="recovery">
+            <span class="t-label" style="color:var(--cyan-text)">Recupero</span>
+            <div class="step__key"><span class="t-metric num">68</span><span class="t-title" style="color:var(--cyan-text)">Pronto</span></div>
+            <h3 class="t-headline">Un punteggio ogni mattina, con i tre dati che lo determinano.</h3>
+            <p class="t-lead">Pulse confronta il punteggio del sonno della notte, la frequenza a riposo e la variabilità cardiaca con la tua media degli ultimi 30 giorni. Pronto va da 67 a 100, Regolare da 34 a 66, Leggero da 0 a 33.</p>
+            <ul class="num">
+              <li><span class="dot dot--cyan"></span>Punteggio sonno<b>81 / 77</b></li>
+              <li><span class="dot dot--navy"></span>Frequenza a riposo<b>52 / 53</b></li>
+              <li><span class="dot dot--navy"></span>Variabilità cardiaca<b>64 / 59 ms</b></li>
+            </ul>
+            <p class="t-small">Oggi / media di 30 giorni. Il punteggio descrive i tuoi dati. Non è una valutazione medica.</p>
+          </article>
+          <article class="step" data-step="load">
+            <span class="t-label" style="color:var(--copper-text)">Carico</span>
+            <div class="step__key"><span class="t-metric num">54</span><span class="t-title" style="color:var(--copper-text)">questa settimana</span></div>
+            <h3 class="t-headline">Lo sforzo del giorno e della settimana, allenamento per allenamento.</h3>
+            <p class="t-lead">Il carico somma frequenza cardiaca e movimento di ogni sessione e delle ore tra una e l’altra. Un weekend pesante si vede prima qui, e il programma accorcia la settimana dopo.</p>
+            <ul class="num">
+              <li><span class="dot dot--copper"></span>Allenamenti questa settimana<b>6</b></li>
+              <li><span class="dot dot--copper"></span>Tempo di allenamento<b>4h 04m</b></li>
+              <li><span class="dot dot--copper"></span>Giorno più impegnativo<b>Dom 71</b></li>
+            </ul>
+          </article>
+          <article class="step" data-step="sleep">
+            <span class="t-label" style="color:var(--cyan-text)">Sonno</span>
+            <div class="step__key"><span class="t-metric num">7h 12m</span><span class="t-title" style="color:var(--cyan-text)">punteggio 81</span></div>
+            <h3 class="t-headline">La notte appena passata nel dettaglio, e quanto sono state regolari le ultime 14.</h3>
+            <p class="t-lead">Ore di sonno, tempo da sveglio e un punteggio di regolarità. Sei andata a letto entro 30 minuti dalle 23:05 in 12 notti su 14.</p>
+            <ul class="num">
+              <li><span class="dot dot--cyan"></span>Regolarità, ultime 14 notti<b>78</b></li>
+              <li><span class="dot dot--gray"></span>Orario abituale a letto<b>23:05</b></li>
+              <li><span class="dot dot--gray"></span>Sveglia abituale<b>06:50</b></li>
+            </ul>
+          </article>
+        </div>
+        <div class="app-mobile-desc" id="app-mobile-desc" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Masked wrist reveal -->
+  <section class="wrist" data-scene aria-labelledby="wrist-title">
+    <div class="wrist__stage">
+      <div class="wrist__img" data-var="t-open" data-range="0,.5">
+        <img src="assets/img/wrist.webp" width="2200" height="1228" alt="Il polso di un runner con il bracciale Pulse, lungo un sentiero sul fiume al tramonto." loading="lazy">
+      </div>
+      <div class="wrist__copy" data-var="t-text" data-range=".42,.66">
+        <div class="wrap">
+          <div class="grid">
+            <h2 class="t-hero" id="wrist-title" style="font-size:clamp(40px,6vw,80px)">Poi esci e fai l’allenamento.</h2>
+            <div class="session-chip">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <span class="t-label">Allenamento consigliato</span>
+                <span class="tag" style="border-color:var(--hair)"><span class="dot dot--copper"></span>Sforzo moderato</span>
+              </div>
+              <div class="t-headline">40 minuti regolari</div>
+              <p style="font-size:15px">A ritmo di conversazione.</p>
+              <div class="coach"><span class="dot dot--cyan"></span>Recupero 68. Oggi vai regolare.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Specs -->
+  <section class="section specs" id="specs" aria-labelledby="specs-title">
+    <div class="wrap">
+      <div class="grid sec-head">
+        <span class="t-label">Specifiche</span>
+        <h2 class="t-display" id="specs-title">Prime stime, in millimetri e grammi.</h2>
+        <p class="t-small">Specifica di concept v0.1. Ogni valore è un obiettivo di progetto, non hardware testato.</p>
+      </div>
+
+      <div class="views-bar">
+        <div class="swatches" role="group" aria-label="Colore delle tre viste" data-cw-group>
+          <button class="swatch" type="button" data-cw="harbour" aria-pressed="true"><i style="background:#0c1752"></i>Harbour</button>
+          <button class="swatch" type="button" data-cw="graphite" aria-pressed="false"><i style="background:#2b2d33"></i>Graphite</button>
+          <button class="swatch" type="button" data-cw="chalk" aria-pressed="false"><i style="background:#ecebe6"></i>Chalk</button>
+        </div>
+        <p class="t-small">Le viste Graphite e Chalk sono ricolorate dal render Harbour.</p>
+      </div>
+      <div class="views" data-cw-target>
+        <figure class="rv rv-mask">
+          <div class="view-stack">
+            <img class="on" data-cw="harbour" src="assets/img/view-0-harbour.webp" width="900" height="1012" alt="Bracciale Harbour, vista di tre quarti." loading="lazy">
+            <img data-cw="graphite" src="assets/img/view-0-graphite.webp" width="900" height="1012" alt="Bracciale Graphite, vista di tre quarti." loading="lazy">
+            <img data-cw="chalk" src="assets/img/view-0-chalk.webp" width="900" height="1012" alt="Bracciale Chalk, vista di tre quarti." loading="lazy">
+          </div>
+          <figcaption>Tre quarti</figcaption>
+        </figure>
+        <figure class="rv rv-mask">
+          <div class="view-stack">
+            <img class="on" data-cw="harbour" src="assets/img/view-1-harbour.webp" width="900" height="1012" alt="Bracciale Harbour, vista laterale lungo il cinturino." loading="lazy">
+            <img data-cw="graphite" src="assets/img/view-1-graphite.webp" width="900" height="1012" alt="Bracciale Graphite, vista laterale lungo il cinturino." loading="lazy">
+            <img data-cw="chalk" src="assets/img/view-1-chalk.webp" width="900" height="1012" alt="Bracciale Chalk, vista laterale lungo il cinturino." loading="lazy">
+          </div>
+          <figcaption>Laterale</figcaption>
+        </figure>
+        <figure class="rv rv-mask">
+          <div class="view-stack">
+            <img class="on" data-cw="harbour" src="assets/img/view-2-harbour.webp" width="900" height="1012" alt="Bracciale Harbour, vista dall’alto con la linea pulse." loading="lazy">
+            <img data-cw="graphite" src="assets/img/view-2-graphite.webp" width="900" height="1012" alt="Bracciale Graphite, vista dall’alto con la linea pulse." loading="lazy">
+            <img data-cw="chalk" src="assets/img/view-2-chalk.webp" width="900" height="1012" alt="Bracciale Chalk, vista dall’alto con la linea pulse." loading="lazy">
+          </div>
+          <figcaption>Dall’alto</figcaption>
+        </figure>
+      </div>
+
+      <div class="spec-groups">
+        <div class="spec-group rv">
+          <h3>Dimensioni e peso</h3>
+          <dl class="num">
+            <div><dt>Lunghezza del pod</dt><dd>40 mm</dd></div>
+            <div><dt>Larghezza del pod, da larga a stretta</dt><dd>da 26 a 20 mm</dd></div>
+            <div><dt>Spessore del pod</dt><dd>da 8,6 a 6,8 mm</dd></div>
+            <div><dt>Altezza sulla curva del polso</dt><dd>11,7 mm</dd></div>
+            <div><dt>Cinturino, larghezza × spessore</dt><dd>20 × 2,2 mm</dd></div>
+            <div><dt>Circonferenza polso, S/M</dt><dd>140–180 mm</dd></div>
+            <div><dt>Circonferenza polso, L/XL</dt><dd>170–215 mm</dd></div>
+            <div><dt>Peso totale, S/M</dt><dd>20 g</dd></div>
+          </dl>
+        </div>
+        <div class="spec-group rv">
+          <h3>Sensori e alimentazione</h3>
+          <dl class="stack">
+            <div><dt><span class="dot dot--cyan"></span>Cuore</dt><dd>Ottico: LED verdi e infrarossi, 4 fotodiodi</dd></div>
+            <div><dt><span class="dot dot--cyan"></span>Temperatura cutanea</dt><dd>Termistore sul bordo della finestra dei sensori</dd></div>
+            <div><dt><span class="dot dot--copper"></span>Movimento</dt><dd>Accelerometro e giroscopio a 6 assi</dd></div>
+            <div><dt><span class="dot dot--copper"></span>Batteria</dt><dd class="num">70 mAh, circa 7 giorni per ricarica</dd></div>
+            <div><dt><span class="dot dot--copper"></span>Ricarica</dt><dd class="num">Clip magnetica, USB-C. Circa 80 min per la carica completa</dd></div>
+          </dl>
+        </div>
+        <div class="spec-group rv">
+          <h3>Colori e app</h3>
+          <div class="colourways">
+            <div><i style="background:#1f2a66;--pod:#0c1752"></i><p><b>Harbour</b><span>Pod blu navy scuro, cinturino in maglia navy</span></p></div>
+            <div><i style="background:#4a4d55;--pod:#2b2d33"></i><p><b>Graphite</b><span>Pod grafite, cinturino in maglia antracite</span></p></div>
+            <div><i style="background:#c9cbd2;--pod:#ecebe6"></i><p><b>Chalk</b><span>Pod bianco gesso, cinturino in maglia grigio chiaro</span></p></div>
+          </div>
+          <dl class="stack" style="margin-top:8px">
+            <div><dt>Punteggi</dt><dd>Recupero 0–100, Carico 0–100 per giorno e settimana, Sonno 0–100 con le ore dormite</dd></div>
+            <div><dt>App</dt><dd>Web e mobile. Oggi, Recupero, Carico, Sonno, Piano e Allenamento live</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="t-small spec-foot">Pulse è un prodotto inventato. Dimensioni, materiali e dati della batteria vengono dalla specifica di concept del 1 dicembre 2026.</p>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="section faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="grid">
+        <div class="faq__head">
+          <span class="t-label">FAQ</span>
+          <h2 class="t-display" id="faq-title" style="margin-top:16px">Domande, risposte semplici.</h2>
+          <p class="t-small">Pulse descrive i dati che mostra. Non promette risultati sulla salute.</p>
+        </div>
+        <div class="faq__list">
+          <details class="qa" open>
+            <summary>Perché il bracciale non ha uno schermo?<span class="pm" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>Uno schermo consuma batteria e chiede attenzione. Pulse mette tutto nell’app, così il bracciale resta leggero, dura circa una settimana ed è comodo anche a letto.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Che cosa indica il punteggio di recupero?<span class="pm" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>È un punteggio da 0 a 100 basato sul punteggio del sonno della notte, sulla frequenza a riposo e sulla variabilità cardiaca, ognuno confrontato con la tua media degli ultimi 30 giorni. Da 67 a 100 è Pronto, da 34 a 66 Regolare, da 0 a 33 Leggero. Descrive i tuoi dati e non è una valutazione medica.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Che differenza c’è tra carico e recupero?<span class="pm" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>Il recupero guarda alla notte appena passata. Il carico misura lo sforzo che fai, da 0 a 100 per il giorno e per la settimana. L’allenamento consigliato tiene conto di entrambi.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Devo indossarlo anche a letto?<span class="pm" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>Sì. Recupero e sonno si misurano di notte. Abbina il bracciale, indossalo stanotte e il tuo primo punteggio di recupero arriva domattina.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Quanto dura la batteria?<span class="pm" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>L’obiettivo di progetto è circa una settimana per ricarica, con una batteria da 70 mAh. La ricarica con la clip magnetica richiede circa 80 minuti, e il bracciale si può ricaricare anche mentre lo indossi.</p></div>
+          </details>
+          <details class="qa">
+            <summary>Pulse è un prodotto reale?<span class="pm" aria-hidden="true"></span></summary>
+            <div class="qa__body"><p>No. Pulse è un design concept. L’utente, i suoi dati, le caratteristiche hardware e il film sono stati inventati per questo progetto.</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Demo CTA -->
+  <section class="section cta" id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <div class="grid">
+        <div class="cta__copy">
+          <span class="t-label">Prenota una demo</span>
+          <h2 class="t-hero" id="demo-title" style="margin-top:24px">Il tuo primo punteggio in una settimana.</h2>
+          <p class="t-lead">Una presentazione di 30 minuti del bracciale e dell’app, con otto settimane di dati di un utente di esempio.</p>
+          <ul class="cta__points">
+            <li><span class="dot dot--cyan"></span>Recupero, sonno e i dati che li determinano</li>
+            <li><span class="dot dot--copper"></span>Il carico dopo un weekend pesante</li>
+            <li><span class="dot dot--navy"></span>Come il programma adatta gli allenamenti</li>
+          </ul>
+        </div>
+        <form class="demo-form" id="demo-form" novalidate>
+          <div id="form-fields" style="display:contents">
+            <div class="field">
+              <label for="f-name">Nome</label>
+              <input id="f-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+              <span class="err" id="f-email-err" hidden>Inserisci un indirizzo email, per esempio maya@example.com.</span>
+            </div>
+            <div class="field">
+              <label for="f-goal">Per cosa ti alleni?</label>
+              <select id="f-goal" name="goal">
+                <option>Mezza maratona</option>
+                <option>Maratona</option>
+                <option>Sport di squadra</option>
+                <option>Forma fisica generale</option>
+                <option>Alleno altre persone</option>
+              </select>
+            </div>
+            <fieldset class="field" style="border:0;padding:0;margin:0">
+              <legend class="t-label" style="margin-bottom:6px">Modalità</legend>
+              <div class="radio-row">
+                <label><input type="radio" name="format" id="f-video" value="in videochiamata" checked><span>Videochiamata</span></label>
+                <label><input type="radio" name="format" id="f-person" value="di persona"><span>Di persona</span></label>
+              </div>
+            </fieldset>
+            <button class="btn btn--primary" type="submit">Richiedi una demo</button>
+            <p class="t-small">Pagina di concept: le richieste restano in questa anteprima e non vengono inviate.</p>
+          </div>
+          <div class="form-done" id="form-done" hidden tabindex="-1">
+            <div class="check"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3 class="t-headline">Richiesta registrata</h3>
+            <p id="done-text">Questa è una pagina di concept, quindi non è stato inviato nulla.</p>
+            <button class="btn btn--secondary" type="button" id="form-reset">Modifica la richiesta</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid">
+      <div class="foot-brand">
+        <svg viewBox="0 -6 300 112" style="color:var(--navy)" aria-label="Pulse"><use href="#wordmark"/></svg>
+        <span class="t-small">Dormi. Al resto pensa Pulse.</span>
+      </div>
+      <p class="t-small foot-note">Design concept. Pulse è un bracciale e un’app inventati; Maya Okoro e tutti i dati dell’utente sono di fantasia. Le caratteristiche hardware sono prime stime e obiettivi di progetto. Il film della hero è stato realizzato con Claude Motion; le viste Graphite e Chalk delle specifiche sono render ricolorati.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js?v=19"></script>
+</body>
+</html>
