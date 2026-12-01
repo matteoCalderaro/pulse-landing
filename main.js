@@ -83,6 +83,15 @@
   /* ---------- header ---------- */
   var header = document.querySelector('.site-header');
 
+  // The logo links to #top, the sticky header, which is always "in view", so the browser
+  // would not move. Scroll to 0 ourselves and keep the address free of the anchor.
+  var brand = document.querySelector('.brand');
+  if (brand) brand.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo({ top: 0, left: 0, behavior: reduced() ? 'instant' : 'smooth' });
+  });
+
   var ticking = false;
   function onScroll() {
     if (ticking) return;
