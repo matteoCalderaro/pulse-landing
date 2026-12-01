@@ -120,6 +120,7 @@
   var video = document.getElementById('film-video');
   var playBtn = document.getElementById('film-play');
   var mutedByPolicy = false;
+  var soundHint = document.getElementById('film-sound-hint');
   var filmFrame = document.querySelector('.hero__film');
   var heroCopy = document.querySelector('.hero__copy');
   var heroSec = document.querySelector('.hero');
@@ -154,6 +155,7 @@
     if (pr && pr.catch) pr.catch(function () {
       mutedByPolicy = true;
       video.muted = true;
+      soundHint.hidden = false;
       var p2 = video.play();
       if (p2 && p2.catch) p2.catch(function () {});
     });
@@ -161,6 +163,7 @@
   function unmuteOnGesture() {
     if (!video || !mutedByPolicy) return;
     mutedByPolicy = false;
+    soundHint.hidden = true;
     video.muted = false;
     if (!video.paused) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
   }
@@ -181,6 +184,7 @@
     if (st.full && inView) {
       if (!userPaused && video.paused) playFilm();
     } else {
+      soundHint.hidden = true;
       if (!video.paused) video.pause();
       userPaused = false;
       if (st.rest && video.currentTime > 0 && !video.seeking) video.currentTime = 0;

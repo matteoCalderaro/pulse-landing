@@ -50,12 +50,12 @@ poi apri `http://localhost:8000`.
 
 ## Aggiornare
 
-- I link a `styles.css` e `main.js` hanno un numero di versione (`?v=19`): aumentalo quando modifichi quei file, così i browser non usano la copia vecchia in cache.
+- I link a `styles.css` e `main.js` hanno un numero di versione (`?v=21`): aumentalo quando modifichi quei file, così i browser non usano la copia vecchia in cache.
 - Se sostituisci il film, cambia anche il nome del file (es. `pulse-hero-film-it-2.mp4`) e aggiorna `index.html`, per lo stesso motivo.
 - Il video pesa circa 9 MB: sotto il limite di GitHub (100 MB per file), nessun Git LFS necessario.
 
 ## Note
 
-- Il film parte solo quando è a tutto schermo e con l’audio. Se il browser blocca l’audio prima di un’interazione, parte muto e l’audio si attiva al primo clic o tocco.
+- Il film parte solo quando è a tutto schermo e con l’audio. I browser bloccano l’audio finché il visitatore non ha cliccato o toccato la pagina (lo scroll non basta): in quel caso il film parte muto, compare l’avviso "Tocca per attivare l’audio" e il primo clic o tocco attiva la musica.
 - Con l’impostazione di sistema "Riduci movimento" la pagina non anima lo scroll e il film si apre nel tutto schermo del browser.
 - Il modulo demo non invia dati: per un sito reale va collegato a un servizio (per esempio Formspree o un endpoint proprio).

@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Montserrat-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/img/film-first-frame-it.webp" as="image">
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="stylesheet" href="styles.css?v=21">
 <script>
   // Follow the system's reduced-motion setting from the first paint.
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');
@@ -49,6 +49,7 @@
           <source src="assets/video/pulse-hero-film-it.mp4" type="video/mp4">
         </video>
         <span class="hero__film-label motion-label"><span class="dot dot--cyan"></span>Film realizzato con Claude Motion · concept</span>
+        <button class="sound-hint" id="film-sound-hint" type="button" hidden><span class="sound-hint__wave" aria-hidden="true"><i></i><i></i><i></i></span>Tocca per attivare l’audio</button>
         <div class="hero__film-controls">
           <button class="btn btn--light btn--small" id="film-play" type="button">Guarda il film</button>
         </div>
@@ -601,6 +602,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=19"></script>
+<script src="main.js?v=21"></script>
 </body>
 </html>
